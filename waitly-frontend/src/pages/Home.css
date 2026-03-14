@@ -1,0 +1,685 @@
+/* ===============================
+   ROOT LAYOUT
+================================ */
+.home-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr 450px;
+  gap: 0px;
+  padding: 0px;
+  height: calc(100vh - var(--nav-height));
+  background: #f3f4f6;
+  box-sizing: border-box;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   LEFT & RIGHT PANELS (DESKTOP)
+================================ */
+.home-left,
+.home-right {
+  background: #ffffff;
+  padding: 18px;
+  overflow-y: auto;
+  border-radius: 0px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+}
+
+/* ===============================
+   CENTER MAP AREA
+================================ */
+.home-center {
+  position: relative;
+  border-radius: 0px;
+  overflow: hidden;
+  background: #e5e7eb;
+  background-size: cover;
+  background-position: center;
+}
+
+/* ===============================
+   SEARCH INPUT
+================================ */
+.search-input-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.place-search {
+  width: 100%;
+  padding: 14px 16px 14px 44px;
+  border-radius: 99px;
+  border: 1px solid #d1d5db;
+  /* Stronger border */
+  font-size: 15px;
+  background: #f9fafb;
+  /* Light background */
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #111827;
+}
+
+.place-search::placeholder {
+  color: #94a3b8;
+}
+
+.place-search:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+/* ===============================
+   PLACE LIST ITEM
+================================ */
+.place-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.place-item:hover {
+  background: #f9fafb;
+  transform: translateY(-1px);
+}
+
+.place-item.active {
+  background: linear-gradient(135deg, #e0ecff, #f0f7ff);
+  border-color: #2563eb;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.25);
+}
+
+.place-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.place-meta {
+  font-size: 12.5px;
+  color: #6b7280;
+}
+
+.mobile-back-btn {
+  display: none;
+}
+
+/* ===============================
+   MAP MARKERS
+================================ */
+/* ================= MAP MARKERS ================= */
+
+.user-drop-marker,
+.place-marker {
+  background: transparent;
+  border: none;
+}
+
+/* ================= USER LOCATION PIN ================= */
+
+.user-drop-marker .drop {
+  width: 22px;
+  height: 22px;
+  background: radial-gradient(circle at 30% 30%, #93c5fd, #2563eb);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  position: relative;
+  box-shadow:
+    0 6px 14px rgba(37, 99, 235, 0.45),
+    0 0 0 6px rgba(37, 99, 235, 0.12);
+  animation: userPulse 2s infinite;
+}
+
+/* White inner dot */
+
+.user-drop-marker .drop::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  left: 6px;
+}
+
+/* Pulse animation */
+
+@keyframes userPulse {
+  0% {
+    box-shadow:
+      0 6px 14px rgba(37, 99, 235, 0.45),
+      0 0 0 0 rgba(37, 99, 235, 0.3);
+  }
+
+  70% {
+    box-shadow:
+      0 6px 14px rgba(37, 99, 235, 0.45),
+      0 0 0 12px rgba(37, 99, 235, 0);
+  }
+
+  100% {
+    box-shadow:
+      0 6px 14px rgba(37, 99, 235, 0.45),
+      0 0 0 0 rgba(37, 99, 235, 0);
+  }
+}
+
+/* ================= PLACE DOT ================= */
+
+.place-marker .place-dot {
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle at 30% 30%, #fca5a5, #dc2626);
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow:
+    0 4px 10px rgba(220, 38, 38, 0.45),
+    0 0 0 4px rgba(220, 38, 38, 0.12);
+}
+
+.place-marker .place-dot.gray {
+  background: radial-gradient(circle at 30% 30%, #d1d5db, #6b7280);
+  box-shadow: 0 4px 10px rgba(107, 114, 128, 0.35);
+}
+
+
+
+
+
+
+/* ================= PLACE TOOLTIP ================= */
+.map-place-tooltip {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #1e40af !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  opacity: 0.9 !important;
+  pointer-events: none !important;
+  white-space: nowrap;
+  text-shadow: 0 0 4px #ffffff, 0 0 8px #ffffff;
+}
+
+.map-place-tooltip::before {
+  display: none !important;
+}
+
+/* ===============================
+   MAP LOADING STATE
+================================ */
+.map-loading {
+  position: absolute;
+  inset: 0;
+  background: #e5e7eb;
+  /* same as map bg */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Spinner */
+.map-loading .spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #d1d5db;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+/* ==================================================
+   RESPONSIVE UTILITIES
+================================================== */
+.mobile-only {
+  display: none;
+}
+
+.desktop-only {
+  display: block;
+}
+
+.search-container {
+  margin-bottom: 1px;
+}
+
+/* ==================================================
+   MOBILE — FINAL REQUIRED UX
+================================================== */
+@media (max-width: 1024px) {
+  .place-item.active {
+    box-shadow: none;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  /* Default list height */
+  body {
+    --list-height: 40dvh;
+  }
+
+  /* Expanded */
+  body.list-expanded {
+    --list-height: 92dvh;
+  }
+
+  /* Collapsed */
+  body.list-collapsed {
+    --list-height: 12dvh;
+  }
+
+
+
+
+  body {
+    overscroll-behavior: none;
+  }
+
+
+
+  .home-center {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    touch-action: pan-x pan-y;
+    /* Allow scrolling */
+  }
+
+  /* ROOT */
+  .home-layout {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: calc(100dvh - var(--nav-height));
+    /* Fit exactly under nav */
+    overflow: hidden;
+    position: relative;
+  }
+
+
+
+  /* SEARCH BAR ON TOP OF MAP (Mobile Only) */
+  .search-input-wrapper.mobile-only {
+    position: fixed;
+    top: 90px;
+    z-index: 9000;
+    /* Over everything including list and details */
+    margin: 0px;
+    width: 92%;
+    max-width: 92vw;
+    left: 4%;
+    border-radius: 99px;
+    box-shadow: none;
+  }
+
+  /* Hide mobile search when place details are open */
+  body.details-open .search-input-wrapper.mobile-only {
+    display: none !important;
+  }
+
+  /* Reset input styles that shifted to wrapper */
+  .search-input-wrapper.mobile-only .place-search {
+    width: 100%;
+  }
+
+  /* PLACE LIST (BOTTOM SHEET) */
+  .home-left {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 180dvh;
+    /* Huge buffer extends far below screen */
+    padding: 16px 16px 80dvh;
+    /* Huge padding cushion */
+    background: #ffffff;
+    border-radius: 24px 24px 0 0;
+    z-index: 3000;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.05);
+    transform: translateY(65dvh);
+    /* Default State (Minimum - 35% visible) */
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    will-change: transform;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* PLACE LIST STATES - Controlled via translateY */
+  body.list-default .home-left {
+    transform: translateY(40dvh);
+    /* 60% visible */
+  }
+
+  /* EXPANDED STATE CONFIG */
+  body.list-expanded .home-left {
+    transform: translateY(8dvh);
+    /* 92% visible */
+  }
+
+  /* INTEGRATE SEARCH BAR WHEN EXPANDED (Mobile) */
+  body.list-expanded .search-container.desktop-only {
+    display: block !important;
+    margin-bottom: 16px;
+  }
+
+  body.list-expanded .search-input-wrapper.mobile-only {
+    display: none !important;
+  }
+
+  /* DRAGGING ACTIVE - Smooth tracking */
+  body.dragging-active .home-left {
+    transition: none !important;
+  }
+
+
+
+  .home-center {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Map fills entire layout space behind list */
+    border-radius: 0;
+    /* Full screen map looks better on mobile */
+    overflow: hidden;
+    background: #e5e7eb;
+    background-size: cover;
+    background-position: center;
+    transition: all 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+    z-index: 1000;
+  }
+
+  /* RESIZE MAP WHEN DETAILS OPEN (Split View) */
+  body.details-open .home-center {
+    height: 40dvh !important;
+  }
+
+  body.details-expanded .home-center {
+    height: 8dvh !important;
+  }
+
+
+
+  /* PLACE DETAILS — PARTIAL SHEET */
+  .home-right {
+    display: inline-block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60dvh;
+    background: #ffffff;
+    z-index: 7000;
+    padding: 0px 0px 40px;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.05);
+    transform: translateY(100%);
+    user-select: none;
+    transition: height 0.4s cubic-bezier(0.19, 1, 0.22, 1), transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+    will-change: height, transform;
+    overflow-y: auto;
+    /* Enable Scroll */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* HANDLE FOR DETAILS */
+  .home-right::before {
+    content: "";
+    width: 48px;
+    height: 5px;
+    background: #e5e7eb;
+    border-radius: 99px;
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+  }
+
+  /* EXPANDED STATE */
+  body.details-expanded .home-right {
+    height: 92dvh;
+  }
+
+  /* DRAGGING STATE */
+  body.dragging-details .home-right {
+    transition: none !important;
+    transform: scale(1.01) translateY(0) !important;
+    /* Keep it visible but scaled */
+    box-shadow: none;
+  }
+
+  /* REDUCED STATE */
+  body.details-reduced .home-right {
+    height: 35dvh;
+  }
+
+  body.details-reduced .home-center {
+    height: 65dvh !important;
+  }
+
+  /* PEEK STATE (MINIMUM) */
+  body.details-peek .home-right {
+    height: 12dvh;
+  }
+
+  body.details-peek .home-center {
+    height: 88dvh !important;
+  }
+
+
+  body.details-open .home-right {
+    transform: translateY(0);
+  }
+
+  body.details-open .home-left {
+    transform: translateY(100dvh);
+  }
+
+  /* BACK / CLOSE BUTTON */
+  .mobile-back-btn {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 6px;
+    padding: 10px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    background: #f3f4f6;
+    color: #111827;
+    transition: all 0.2s ease;
+  }
+
+
+
+
+
+  .leaflet-control-zoom {
+    position: absolute !important;
+    top: 100px;
+    /* 72px nav + something */
+    right: 12px;
+    z-index: 6000;
+  }
+
+
+
+
+  /* ===============================
+   LIST STATES (MOBILE)
+================================ */
+
+  /* Height override removed */
+
+  /* Height override removed */
+
+  /* MAP HEIGHT — DEFAULT (uses existing base height) */
+  .home-center {
+    transition: height 0.3s ease;
+  }
+
+  /* MAP WHEN LIST EXPANDED */
+  body.list-expanded .home-center {
+    height: 100%;
+    /* Keep map full size */
+  }
+
+  /* MAP WHEN LIST COLLAPSED */
+  body.list-collapsed .home-center {
+    height: 100%;
+  }
+
+  /* ===============================
+   PLACE LIST SLIDER / HANDLE
+================================ */
+  .sheet-handle {
+    width: 150px;
+    height: 30px;
+    background: #d1d5db;
+    /* 🔴 RED COLOR */
+    border-radius: 999px;
+    margin: 0 auto 12px;
+  }
+
+
+}
+
+
+
+/* ===============================
+   MAP LOADING OVERLAY
+================================ */
+.map-loading {
+  position: absolute;
+  inset: 0;
+  background: rgba(248, 250, 252, 0.92);
+  /* soft slate overlay */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  z-index: 1000;
+  text-align: center;
+}
+
+/* ===============================
+   SPINNER
+================================ */
+.spinner {
+  width: 46px;
+  height: 46px;
+  border: 4px solid #e2e8f0;
+  border-top-color: #2563eb;
+  /* accent blue */
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+/* ===============================
+   TEXT
+================================ */
+.map-loading p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #475569;
+}
+
+.map-loading p:first-of-type {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* ===============================
+   ANIMATION
+================================ */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+/* ================= LIGHT MODERN SCROLLBAR ================= */
+
+/* Chrome, Edge, Safari */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  /* very light gray */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  /* soft slate */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+  /* slightly darker on hover */
+}
+
+/* Firefox */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+/* ===============================
+   DESKTOP HIDE RULES
+================================ */
+
+
+/* Desktop rules removed */
